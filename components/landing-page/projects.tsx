@@ -1,11 +1,8 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
-import { fetchPortfolioData } from "@/utils/csv-parser"
-import type { PortfolioItem } from "@/utils/csv-parser"
+import { useState, useEffect } from 'react';
+import { PortfolioItem } from '@/components/portfolio/types';
+import { portfolioData } from '@/components/portfolio/portfolio-data';
 
 export default function Projects() {
   const [projects, setProjects] = useState<PortfolioItem[]>([]);
@@ -13,76 +10,58 @@ export default function Projects() {
 
   // Fetch portfolio data on component mount
   useEffect(() => {
-    async function loadProjects() {
-      try {
-        const data = await fetchPortfolioData()
-        // Get the first 3 projects for the landing page
-        setProjects(data.slice(0, 3))
-      } catch (error) {
-        console.error("Error loading projects:", error)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    loadProjects()
+    // Simulate API call
+    setTimeout(() => {
+      // Use the portfolio data we created
+      setProjects(portfolioData.slice(0, 3)); // Show only first 3 projects
+      setIsLoading(false);
+    }, 500);
   }, []);
 
-  return (
-    <section id="projects" className="my-20">
-      <h2 className="text-black dark:text-white mb-6 text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-        My
-        <span className="block text-[#f47121] dark:text-[#f47121]">Portfolio</span>
-      </h2>
-      <p className="mb-12 max-w-2xl text-gray-700 dark:text-gray-300">
-        Explore my latest SEO projects and case studies. From content optimization to comprehensive digital marketing strategies, 
-        my work helps businesses improve their online visibility and grow their audience.
-      </p>
+  if (isLoading) {
+    return (
+      <section className="py-20">
+        <div className="container">
+          <h2 className="text-3xl font-bold text-center mb-12">Portfolio Kami</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="bg-muted rounded-lg h-64 animate-pulse"></div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {isLoading
-          ? // Loading skeleton
-            Array.from({ length: 3 }).map((_, index) => (
-              <div key={`skeleton-${index}`} className="card overflow-hidden shadow-lg animate-pulse">
-                <div className="h-48 bg-gray-200 dark:bg-gray-700"></div>
-                <div className="p-4">
-                  <div className="h-6 w-2/3 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-                  <div className="h-4 w-full bg-gray-200 dark:bg-gray-700 rounded"></div>
+  return (
+    <section className="py-20">
+      <div className="container">
+        <h2 className="text-3xl font-bold text-center mb-12">Portfolio Kami</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project) => (
+            <div key={project.id} className="bg-card rounded-lg overflow-hidden shadow-lg">
+              <div className="h-48 bg-muted relative">
+                <div 
+                  className="w-full h-full bg-gray-200 border-2 border-dashed rounded-xl flex items-center justify-center"
+                >
+                  <span className="text-gray-500">Portfolio Image</span>
                 </div>
               </div>
-            ))
-          : projects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/portfolio/${project.slug}`}
-                className="card overflow-hidden shadow-lg transform transition-transform duration-300 hover:scale-[1.02]"
-              >
-                <div className="relative overflow-hidden">
-                  <Image
-                    src={project.mainImage || "/placeholder.svg?height=600&width=800&query=project"}
-                    alt={project.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-48 object-cover"
-                  />
-                </div>
-                <div className="p-4 md:p-6">
-                  <h3 className="text-xl font-semibold text-black dark:text-white">{project.title}</h3>
-                  <p className="text-gray-700 dark:text-gray-300 text-sm mt-1 mb-4">{project.shortDescription}</p>
-                  <div className="inline-flex items-center text-[#f47121] text-sm font-medium group">
-                    View Project{" "}
-                    <ArrowUpRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-      </div>
-
-      <div className="flex justify-center mt-8">
-        <Link href="/portfolio" className="btn-primary">
-          View All Projects
-        </Link>
+              <div className="p-6">
+                <span className="text-sm font-medium text-primary">Kategori {project.category}</span>
+                <h3 className="text-xl font-bold mt-2 mb-3">{project.title}</h3>
+                <p className="text-muted-foreground mb-4">{project.description}</p>
+                <a 
+                  href={`/portfolio/${project.slug}`} 
+                  className="text-primary hover:underline font-medium"
+                >
+                  Lihat Detail
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
-  )
+  );
 }

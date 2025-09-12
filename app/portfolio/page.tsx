@@ -1,15 +1,15 @@
-import PortfolioPage from "@/components/portfolio/portfolio-page"
-import { fetchPortfolioData } from "@/utils/csv-parser"
-import type { Metadata } from "next"
+import { Metadata } from "next";
+import PortfolioMasonryGrid from "@/components/portfolio/portfolio-masonry-grid";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Nando Rifky",
-  description:
-    "Explore my latest SEO projects and case studies. From content optimization to comprehensive digital marketing strategies my work helps businesses improve their online visibility and grow their audience.",
-}
+  title: "Portfolio",
+  description: "Kumpulan proyek dan karya terbaik saya",
+};
 
-export default async function Portfolio() {
-  const portfolioData = await fetchPortfolioData()
-
-  return <PortfolioPage initialData={portfolioData} />
+export default function PortfolioPage() {
+  return (
+    <div className="min-h-screen">
+      <PortfolioMasonryGrid />
+    </div>
+  );
 }

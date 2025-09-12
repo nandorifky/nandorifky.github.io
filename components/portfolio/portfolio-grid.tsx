@@ -1,100 +1,103 @@
-"use client"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
-import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
-import Link from "next/link"
-import { ExternalLink } from "lucide-react"
-import type { PortfolioItem } from "@/utils/csv-parser"
-
-interface PortfolioGridProps {
-  items: PortfolioItem[]
+interface PortfolioItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  imageUrl: string;
 }
 
-export default function PortfolioGrid({ items }: PortfolioGridProps) {
-  const gridRef = useRef<HTMLDivElement>(null)
-  const [columns, setColumns] = useState(3)
+const portfolioData: PortfolioItem[] = [
+  {
+    id: "1",
+    title: "Qoobah",
+    category: "SEO",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "2",
+    title: "Indra Jaya Tektona",
+    category: "SEO",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "3",
+    title: "Roy Proyek",
+    category: "SEO",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "4",
+    title: "Acaranya ID",
+    category: "SEO",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "5",
+    title: "Tropical Coco Indonesia",
+    category: "SEO",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "6",
+    title: "Bincang Kata",
+    category: "Content Management",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "7",
+    title: "BukaOutlet",
+    category: "Content Management",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "8",
+    title: "GNFI (GoodNewsFromIndonesia)",
+    category: "Content Writer",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+  {
+    id: "9",
+    title: "Batu Pikiran Rakyat",
+    category: "Content Management",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+    imageUrl: "/portfolio-images/bg-port.jpg"
+  },
+];
 
-  // Determine number of columns based on screen width
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) {
-        setColumns(1)
-      } else if (window.innerWidth < 1024) {
-        setColumns(2)
-      } else {
-        setColumns(3)
-      }
-    }
-
-    handleResize()
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
-  // Organize items into columns for masonry layout
-  const getItemsForColumn = (columnIndex: number) => {
-    return items.filter((_, index) => index % columns === columnIndex)
-  }
-
+export default function PortfolioGrid() {
   return (
-    <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-      {Array.from({ length: columns }).map((_, columnIndex) => (
-        <div key={columnIndex} className="flex flex-col gap-4 md:gap-6">
-          {getItemsForColumn(columnIndex).map((item) => (
-            <PortfolioCard key={item.slug} item={item} />
-          ))}
-        </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {portfolioData.map((item) => (
+        <Card key={item.id} className="overflow-hidden">
+          <div className="relative h-48">
+            <div className="w-full h-full bg-gray-200 border-2 border-dashed rounded-xl flex items-center justify-center">
+              <span className="text-gray-500">Portfolio Image</span>
+            </div>
+          </div>
+          <CardHeader>
+            <CardTitle>{item.title}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-2">Kategori {item.category}</p>
+            <p className="text-sm">{item.description}</p>
+          </CardContent>
+          <CardFooter>
+            <a href={`/portfolio/${item.id}`} className="text-primary hover:underline">
+              Lihat Detail
+            </a>
+          </CardFooter>
+        </Card>
       ))}
     </div>
-  )
-}
-
-function PortfolioCard({ item }: { item: PortfolioItem }) {
-  return (
-    <div className="card overflow-hidden transition-all duration-300 shadow-md hover:shadow-lg">
-      <Link href={`/portfolio/${item.slug}`} className="block relative h-full">
-        <div className="relative aspect-[4/3] w-full overflow-hidden p-4">
-          <Image
-            src={item.mainImage || "/placeholder.svg?height=600&width=800&query=project"}
-            alt={item.title}
-            width={800}
-            height={600}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-lg"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-            <div className="p-4 md:p-6 w-full">
-              <div className="flex justify-between items-end">
-                <div>
-                  <h3 className="text-white text-lg md:text-xl font-medium">{item.title}</h3>
-                  <p className="text-white/80 text-sm mt-1">{item.shortDescription}</p>
-                </div>
-                <div className="bg-white/20 backdrop-blur-sm p-2 rounded-full">
-                  <ExternalLink className="w-5 h-5 text-white" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Link>
-      <div className="p-4">
-        <div className="flex items-center gap-3">
-          {item.logo && (
-            <div className="w-10 h-10 rounded-md overflow-hidden flex-shrink-0">
-              <Image
-                src={item.logo || "/placeholder.svg"}
-                alt={`${item.title} logo`}
-                width={40}
-                height={40}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
-          <div>
-            <h3 className="font-medium text-gray-900 dark:text-white">{item.title}</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{item.shortDescription}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+  );
 }

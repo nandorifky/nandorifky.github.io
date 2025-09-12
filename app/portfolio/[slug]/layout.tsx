@@ -1,5 +1,15 @@
-import type { ReactNode } from "react"
+import { portfolioData } from "@/components/portfolio/portfolio-data";
 
-export default function PortfolioDetailLayout({ children }: { children: ReactNode }) {
-  return children
+export async function generateStaticParams() {
+  return portfolioData.map((item) => ({
+    slug: item.slug,
+  }));
+}
+
+export default function PortfolioSlugLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <div className="min-h-screen">{children}</div>;
 }
